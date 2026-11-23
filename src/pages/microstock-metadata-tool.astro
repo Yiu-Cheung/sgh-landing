@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import autoEditorialCaptionImage from '../assets/features/auto-editorial-caption.png';
+
+// Intent page: "microstock metadata tool" / "bulk keywording" / "IPTC XMP metadata for stock photos".
+// Every SGH claim below must already exist in src/pages/index.astro or src/content/**.
+const title = 'Microstock Metadata Tool: Bulk Keywording | Smart Gallery Hub';
+const description =
+  'Write titles, descriptions and keywords for whole folders of stock photos and videos, then embed them as IPTC/XMP metadata. Local AI, free tier forever.';
+
+const faq = [
+  {
+    q: 'Which metadata fields does Smart Gallery Hub write?',
+    a: 'The title, description and keywords for each photo or video. Metadata is written straight into each file’s IPTC and XMP fields, so it travels with the file.',
+  },
+  {
+    q: 'Can I use the metadata at agencies Smart Gallery Hub does not submit to?',
+    a: 'Yes. Because the metadata lives inside the file, you can upload the same JPEG to Alamy, Dreamstime, Pond5, 123RF or any other agency and the title, description and keywords come along with it, with no re-keywording.',
+  },
+  {
+    q: 'Is there a CSV export?',
+    a: 'Yes, on Pro. CSV export comes in agency-specific formats. Writing IPTC/XMP metadata into the files is included in the Free tier.',
+  },
+  {
+    q: 'How does it handle editorial captions?',
+    a: 'Put editorial photos in an Editorial folder and the AI writes captions in editorial format instead of sales copy. On Pro, when a photo has GPS data, SGH turns it into a city and country and fills the date, city and country prefix automatically.',
+  },
+  {
+    q: 'Do I need a paid AI subscription for bulk keywording?',
+    a: 'No. The AI runs locally through Ollama on your own CPU or GPU, so AI metadata generation is unlimited with no per-image fee, even on the Free tier.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const link = 'text-brand-600 hover:text-brand-700 underline';
+---
+
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-4 pt-20 pb-12 text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 leading-tight">
+      The <span class="text-brand-600">microstock metadata tool</span> for bulk titles, descriptions and keywords
+    </h1>
+    <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+      Drop in a folder, let local AI write the metadata for every file, review it, and embed it as IPTC/XMP so it goes wherever the file goes.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+      <a href="/#pricing" class="text-brand-600 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-50 transition-colors">See pricing</a>
+    </div>
+    <p class="mt-4 text-xs text-gray-500">Free tier forever &middot; no credit card &middot; Windows &amp; Mac</p>
+  </section>
+
+  <!-- The problem -->
+  <section class="max-w-4xl mx-auto px-4 pb-12">
+    <h2 class="text-2xl font-bold text-gray-900">Metadata is where microstock time disappears</h2>
+    <div class="mt-4 space-y-4 text-gray-700 leading-relaxed">
+      <p>
+        Shooting and editing are the fun part. Writing a title, a description and a full keyword list for every file, then doing it again in a different format for the next agency, is why many contributors stop uploading after a few months.
+      </p>
+      <p>
+        Smart Gallery Hub treats metadata as a batch job. You work a folder at a time, the AI produces a first draft for every image and clip, and you spend your time reviewing instead of typing. Our <a href="/blog/stock-photo-metadata-workflow/" class={link}>stock photo metadata workflow</a> article walks through the full process, from card import to live listing.
+      </p>
+      <p>
+        The other half of good metadata is format. Commercial photos need marketable titles; editorial photos need a date, city and country prefix and a factual description. Mixing the two is one of the most common rejection reasons, covered in <a href="/blog/editorial-vs-commercial-stock-metadata/" class={link}>editorial vs commercial stock metadata</a> and <a href="/blog/why-stock-photos-get-rejected/" class={link}>why stock photos get rejected</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 text-center">How bulk keywording works</h2>
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 1</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Organise by content type</h3>
+          <p class="mt-2 text-sm text-gray-600">Label each folder Commercial, Editorial, AI Generated or Illustration so the right fields and caption format apply.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 2</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Generate metadata for the folder</h3>
+          <p class="mt-2 text-sm text-gray-600">The AI writes a title, description and keywords per file. Folder hints (location, category, prefix, must-have keywords) steer the whole batch.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 3</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Review in the keyword editor</h3>
+          <p class="mt-2 text-sm text-gray-600">Fix generic titles and wrong specifics, and use bulk actions instead of editing file by file.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 4</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Write IPTC/XMP, export or submit</h3>
+          <p class="mt-2 text-sm text-gray-600">Embed the metadata in the files. On Pro, export CSV in agency formats or submit directly.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-gray-600 text-center">
+        New to the app? Start with the <a href="/tutorials/getting-started/" class={link}>getting started tutorial</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-gray-900">Metadata features for microstock contributors</h2>
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">IPTC/XMP write-back</h3>
+        <p class="mt-2 text-sm text-gray-600">Title, description and keywords go into the file itself. Included in the Free tier.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Content-type folders</h3>
+        <p class="mt-2 text-sm text-gray-600">Editorial, Commercial, AI Generated and Illustration each get the right fields, so wrong-type submissions are caught before they go out.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Unlimited AI drafts</h3>
+        <p class="mt-2 text-sm text-gray-600">Local AI through Ollama: no per-image fee. Up to 30 keywords per image on Free, up to 50 on Pro.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">GPS-aware editorial captions</h3>
+        <p class="mt-2 text-sm text-gray-600">On Pro, GPS data becomes a real city and country for the editorial date, city and country prefix.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">CSV export (Pro)</h3>
+        <p class="mt-2 text-sm text-gray-600">Export metadata as CSV in agency-specific formats.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Watch folders (Pro)</h3>
+        <p class="mt-2 text-sm text-gray-600">New files dropped into a watched folder are picked up, given metadata and queued for submission automatically.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-xl overflow-hidden shadow-lg border border-gray-200 bg-white">
+      <Image
+        src={autoEditorialCaptionImage}
+        alt="Editorial stock photo caption generated by Smart Gallery Hub with the date, city and country filled in from GPS and EXIF data"
+        class="w-full"
+        widths={[600, 1200]}
+        sizes="(max-width: 896px) 100vw, 896px"
+        loading="lazy"
+        format="webp"
+        quality={80}
+      />
+      <p class="p-4 text-sm text-gray-600">An editorial caption written automatically from GPS and EXIF.</p>
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="max-w-4xl mx-auto px-4 pb-16">
+    <h2 class="text-2xl font-bold text-gray-900">Related</h2>
+    <p class="mt-4 text-gray-700 leading-relaxed">
+      Interested mainly in the keyword side? See the <a href="/ai-keyword-generator-for-stock-photos/" class={link}>AI keyword generator for stock photos</a>. Checking platform support? Read about the <a href="/microstock-app-for-mac-and-windows/" class={link}>microstock app for Mac and Windows</a>. When your metadata is ready, Pro can submit to Adobe Stock, Shutterstock and Getty Images / iStock and track approvals for you.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center text-gray-900">Microstock metadata questions</h2>
+      <div class="mt-8 space-y-4">
+        {faq.map((item) => (
+          <details class="group rounded-lg border border-gray-200 bg-white p-5">
+            <summary class="font-semibold text-gray-900 cursor-pointer flex items-center justify-between gap-4">
+              {item.q}
+              <span class="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#x25BC;</span>
+            </summary>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-gray-900">Stop typing metadata one file at a time</h2>
+      <p class="mt-4 text-gray-600">Free forever for AI metadata and IPTC/XMP write-back. 30 days free for the full Pro pipeline, no credit card.</p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+        <a href="/#pricing" class="bg-gray-100 text-gray-900 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-gray-200 transition-colors">Compare Free and Pro</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

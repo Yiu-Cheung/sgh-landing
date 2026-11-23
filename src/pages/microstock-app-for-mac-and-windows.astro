@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../assets/main.png';
+
+// Intent page: "microstock app for Mac" / "microstock software Windows" / "stock photo submission app Mac".
+// Every SGH claim below must already exist in src/pages/index.astro or src/content/**.
+const title = 'Microstock App for Mac and Windows | Smart Gallery Hub';
+const description =
+  'A desktop microstock app for Windows 10+ and macOS (Apple Silicon and Intel). Local AI metadata, IPTC/XMP write-back and auto-submission on Pro. Free tier.';
+
+const faq = [
+  {
+    q: 'Which versions of Windows and macOS are supported?',
+    a: 'Windows 10 or later (64-bit) and macOS on both Apple Silicon and Intel Macs. The two Mac chips use separate builds, so download the one that matches your Mac.',
+  },
+  {
+    q: 'Is the Mac version the same as the Windows version?',
+    a: 'Yes. Smart Gallery Hub has the same feature set on both platforms.',
+  },
+  {
+    q: 'Why does macOS block the first launch?',
+    a: 'Smart Gallery Hub is not Apple-notarised, so macOS stops the first launch. Click Done, then go to System Settings, Privacy & Security and click Open Anyway, and confirm once more. You only need to do this once.',
+  },
+  {
+    q: 'Does the AI need an internet connection or a cloud account?',
+    a: 'No. The AI runs locally through Ollama on your own CPU or GPU, and you pick a vision model that fits your hardware. Your images and metadata stay on your computer, and agency logins are stored in a local profile on your disk.',
+  },
+  {
+    q: 'Can I use it from my phone or tablet?',
+    a: 'Yes, with Pro. The built-in remote web UI lets you review your library and trigger AI and submissions from a phone or tablet while your desktop does the processing.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const link = 'text-brand-600 hover:text-brand-700 underline';
+---
+
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-4 pt-20 pb-12 text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 leading-tight">
+      A <span class="text-brand-600">microstock app for Mac and Windows</span> that runs on your desktop
+    </h1>
+    <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+      Smart Gallery Hub is a desktop app for stock photo and video contributors. AI metadata, file write-back and, on Pro, submission and approval tracking, all on your own computer.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download for Mac or Windows</a>
+      <a href="/#pricing" class="text-brand-600 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-50 transition-colors">See pricing</a>
+    </div>
+    <p class="mt-4 text-xs text-gray-500">Windows 10+ (64-bit) &middot; macOS Apple Silicon &amp; Intel &middot; Free tier forever</p>
+  </section>
+
+  <!-- Platforms -->
+  <section class="max-w-4xl mx-auto px-4 pb-12">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h2 class="font-semibold text-lg text-gray-900">Windows</h2>
+        <p class="mt-2 text-sm text-gray-600">Windows 10 or later, 64-bit. Run the installer and launch.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h2 class="font-semibold text-lg text-gray-900">Mac &middot; Apple Silicon</h2>
+        <p class="mt-2 text-sm text-gray-600">A dedicated build for Apple Silicon Macs.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h2 class="font-semibold text-lg text-gray-900">Mac &middot; Intel</h2>
+        <p class="mt-2 text-sm text-gray-600">A separate build for Intel Macs. Same features as the other platforms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why desktop -->
+  <section class="max-w-4xl mx-auto px-4 pb-12">
+    <h2 class="text-2xl font-bold text-gray-900">Why a desktop app for microstock</h2>
+    <div class="mt-4 space-y-4 text-gray-700 leading-relaxed">
+      <p>
+        Your stock library already lives on your computer. Many web services need you to upload every file just to get keywords back. Smart Gallery Hub works the other way round: the app runs on your Mac or Windows PC, and the AI runs locally through <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a> on your CPU or GPU. Your images are not uploaded for us to see, and there is no per-image AI fee.
+      </p>
+      <p>
+        Agency logins work the same way. Credentials live in a local profile folder on your disk and go straight from your computer to each agency. SGH only contacts our servers to check for updates, to validate a Pro license and, if you turn it on, for remote access.
+      </p>
+      <p>
+        On Pro, the app also works as a stock photo submission app: it uploads to Adobe Stock, Shutterstock and Getty Images / iStock through each agency&rsquo;s own channel, files the submission in the contributor portal, retries failures and skips files that were already submitted.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 text-center">Getting set up</h2>
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 1</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Install for your platform</h3>
+          <p class="mt-2 text-sm text-gray-600">Windows installer or the Mac build for your chip. On a Mac, allow the first launch once in Privacy &amp; Security.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 2</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Install Ollama</h3>
+          <p class="mt-2 text-sm text-gray-600">SGH downloads the vision models it needs on first run.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 3</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Add a folder and run AI</h3>
+          <p class="mt-2 text-sm text-gray-600">Pick a content type, then let the AI write titles, descriptions and keywords. Review and write them to the files.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 4</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Submit and track (Pro)</h3>
+          <p class="mt-2 text-sm text-gray-600">Send to Adobe Stock, Shutterstock and Getty, then follow approvals and earnings in one dashboard.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-gray-600 text-center">
+        Step-by-step instructions, including the Mac first-launch screens, are in the <a href="/tutorials/getting-started/" class={link}>getting started tutorial</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-gray-900">What the app does</h2>
+    <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-gray-700">
+      <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Unlimited local AI metadata, free tier forever</li>
+      <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Up to 30 keywords per image on Free, 50 on Pro</li>
+      <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Commercial and editorial caption styles</li>
+      <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> IPTC/XMP metadata written into each file</li>
+      <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Photo and video</li>
+      <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Auto-submission and approval tracking (Pro)</li>
+      <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Earnings dashboard across three agencies (Pro)</li>
+      <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Watch folders and CSV export (Pro)</li>
+    </ul>
+
+    <div class="mt-10 rounded-xl overflow-hidden shadow-lg border border-gray-200 bg-white">
+      <Image
+        src={heroImage}
+        alt="Smart Gallery Hub desktop app workspace showing AI metadata for stock photos, submission status for each agency and a monthly earnings dashboard"
+        class="w-full"
+        widths={[768, 1280]}
+        sizes="(max-width: 896px) 100vw, 896px"
+        loading="lazy"
+        format="webp"
+        quality={82}
+      />
+      <p class="p-4 text-sm text-gray-600">Smart Gallery Hub Pro shown. Earnings dashboard and auto-submission require Pro.</p>
+    </div>
+
+    <p class="mt-8 text-gray-700 leading-relaxed">
+      Want the detail on one part of the workflow? Read about the <a href="/ai-keyword-generator-for-stock-photos/" class={link}>AI keyword generator for stock photos</a> or the <a href="/microstock-metadata-tool/" class={link}>microstock metadata tool</a>. For how submission fits into the bigger picture, see the <a href="/blog/stock-photo-metadata-workflow/" class={link}>stock photo metadata workflow</a>.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center text-gray-900">Mac and Windows questions</h2>
+      <div class="mt-8 space-y-4">
+        {faq.map((item) => (
+          <details class="group rounded-lg border border-gray-200 bg-white p-5">
+            <summary class="font-semibold text-gray-900 cursor-pointer flex items-center justify-between gap-4">
+              {item.q}
+              <span class="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#x25BC;</span>
+            </summary>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-gray-900">Get Smart Gallery Hub for your computer</h2>
+      <p class="mt-4 text-gray-600">Free forever for AI metadata. 30 days free for the full Pro pipeline, no credit card.</p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+        <a href="/#pricing" class="bg-gray-100 text-gray-900 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-gray-200 transition-colors">Compare Free and Pro</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
