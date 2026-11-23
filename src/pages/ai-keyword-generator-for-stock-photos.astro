@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import aiHintsImage from '../assets/features/ai-hints.png';
+
+// Intent page: "AI keyword generator for stock photos" / "AI keywording" / "stock photo keywords".
+// Every SGH claim below must already exist in src/pages/index.astro or src/content/**.
+const title = 'AI Keyword Generator for Stock Photos | Smart Gallery Hub';
+const description =
+  'Generate stock photo keywords, titles and descriptions with AI that runs on your own computer. Unlimited, no per-image fee, free tier forever. Windows and Mac.';
+
+const faq = [
+  {
+    q: 'Is the AI keyword generator free to use?',
+    a: 'Yes. The Free tier is permanent and includes unlimited AI metadata generation for photos and videos. The AI runs locally through Ollama on your own computer, so there is no per-image fee and no cloud AI subscription.',
+  },
+  {
+    q: 'How many keywords does it write per image?',
+    a: 'On the Free tier, up to 30 keywords per image are written to the file. On Pro, up to 50 are written. You can review and edit every keyword before you submit.',
+  },
+  {
+    q: 'Are my photos uploaded to a cloud AI service?',
+    a: 'No. Smart Gallery Hub is a desktop app and the vision model runs on your own CPU or GPU through Ollama. Your images stay on your machine and are not used to train anything.',
+  },
+  {
+    q: 'Can I steer the AI towards better keywords?',
+    a: 'Yes. Set AI hints once per folder: a location, a category, a prefix or must-have keywords. The AI uses those hints for every image in the batch.',
+  },
+  {
+    q: 'Does it work for stock video as well as photos?',
+    a: 'Yes. Smart Gallery Hub extracts representative frames from your clips, runs the vision model on them and writes the title, description and keywords the same way it does for still photos.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const link = 'text-brand-600 hover:text-brand-700 underline';
+---
+
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-4 pt-20 pb-12 text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 leading-tight">
+      <span class="text-brand-600">AI keyword generator</span> for stock photos
+    </h1>
+    <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+      Smart Gallery Hub reads each photo or video and writes the title, description and stock photo keywords for you. The AI runs on your own computer, so you can keyword every shoot without paying per image.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+      <a href="/#pricing" class="text-brand-600 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-50 transition-colors">See pricing</a>
+    </div>
+    <p class="mt-4 text-xs text-gray-500">Free tier forever &middot; no credit card &middot; Windows &amp; Mac</p>
+  </section>
+
+  <!-- Why local AI keywording -->
+  <section class="max-w-4xl mx-auto px-4 pb-12">
+    <h2 class="text-2xl font-bold text-gray-900">Why keyword with AI on your own machine</h2>
+    <div class="mt-4 space-y-4 text-gray-700 leading-relaxed">
+      <p>
+        Hand-keywording a shoot is the part of microstock that eats your evenings: 30 to 50 keywords per image, multiplied by every file you want to submit. AI keywording takes care of the visible half of that work: objects, setting, composition and mood.
+      </p>
+      <p>
+        Most AI keywording services charge per image or per credit. That quietly pushes you to submit fewer photos, because every test shoot and old archive costs money just to try. Smart Gallery Hub ships with a local <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a> integration instead. You pick a vision model that fits your hardware, it runs on your CPU or GPU, and AI metadata generation is unlimited with no per-image fee.
+      </p>
+      <p>
+        AI is a strong first draft, not the final word. It can&rsquo;t see concepts, demographics or industries that aren&rsquo;t in the pixels, so plan to prune weak keywords and add your own five to ten concept terms. Our guide <a href="/blog/ai-keywording-for-stock-photos-what-works/" class={link}>AI keywording for stock photos: what actually works</a> covers that review pass in detail.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 text-center">How AI keywording works in Smart Gallery Hub</h2>
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 1</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Add a folder and pick its content type</h3>
+          <p class="mt-2 text-sm text-gray-600">Commercial, Editorial, AI Generated or Illustration. The content type decides which caption style the AI writes.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 2</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Set AI hints (optional)</h3>
+          <p class="mt-2 text-sm text-gray-600">Add a location, category, prefix or must-have keywords once. The AI applies them across the whole batch.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 3</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Run AI</h3>
+          <p class="mt-2 text-sm text-gray-600">The local model writes a title, description and keywords for every photo and video in the folder.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 4</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Review and write to file</h3>
+          <p class="mt-2 text-sm text-gray-600">Edit anything generic, then write the metadata into each file&rsquo;s IPTC/XMP fields so it travels with the image.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-gray-600 text-center">
+        First time? The <a href="/tutorials/getting-started/" class={link}>getting started tutorial</a> walks through installing the app and Ollama and running your first folder.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-gray-900">What you get for stock photo keywords</h2>
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Unlimited local AI</h3>
+        <p class="mt-2 text-sm text-gray-600">No credits and no per-image fee. Run AI on every shoot, reject pile and old archive.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Up to 30 or 50 keywords</h3>
+        <p class="mt-2 text-sm text-gray-600">Free writes up to 30 keywords per image to the file; Pro writes up to 50.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Keyword editor with bulk actions</h3>
+        <p class="mt-2 text-sm text-gray-600">Review the AI draft and fix wrong specifics. Included in the Free tier.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Commercial and editorial styles</h3>
+        <p class="mt-2 text-sm text-gray-600">The AI switches caption style by content type. On Pro, GPS in the photo becomes a city and country for the editorial caption.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Photo and video</h3>
+        <p class="mt-2 text-sm text-gray-600">Clips get the same treatment: SGH grabs representative frames and the AI describes the clip.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Private by design</h3>
+        <p class="mt-2 text-sm text-gray-600">Your images stay on your computer. Nothing is uploaded for us to see and nothing is trained on your work.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-xl overflow-hidden shadow-lg border border-gray-200 bg-white">
+      <Image
+        src={aiHintsImage}
+        alt="AI hints panel in Smart Gallery Hub: set a location, prefix, category and must-have keywords once to guide AI keyword generation for a folder of stock photos"
+        class="w-full"
+        widths={[600, 1200]}
+        sizes="(max-width: 896px) 100vw, 896px"
+        loading="lazy"
+        format="webp"
+        quality={82}
+      />
+      <p class="p-4 text-sm text-gray-600">AI hints: one setting per folder, sharper keywords for every image in the batch.</p>
+    </div>
+  </section>
+
+  <!-- Beyond keywording -->
+  <section class="max-w-4xl mx-auto px-4 pb-16">
+    <h2 class="text-2xl font-bold text-gray-900">Beyond keywording</h2>
+    <p class="mt-4 text-gray-700 leading-relaxed">
+      Keywords are only one step. If you need titles, descriptions and keywords handled in bulk and embedded in your files, see the <a href="/microstock-metadata-tool/" class={link}>microstock metadata tool</a> page. For platform details, read about the <a href="/microstock-app-for-mac-and-windows/" class={link}>microstock app for Mac and Windows</a>. Pro adds automatic submission to Adobe Stock, Shutterstock and Getty Images / iStock, plus approval tracking and an earnings dashboard &mdash; see <a href="/#pricing" class={link}>pricing</a>.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center text-gray-900">AI keywording questions</h2>
+      <div class="mt-8 space-y-4">
+        {faq.map((item) => (
+          <details class="group rounded-lg border border-gray-200 bg-white p-5">
+            <summary class="font-semibold text-gray-900 cursor-pointer flex items-center justify-between gap-4">
+              {item.q}
+              <span class="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#x25BC;</span>
+            </summary>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-gray-900">Keyword your next shoot tonight</h2>
+      <p class="mt-4 text-gray-600">Free forever for AI metadata. 30 days free for the full Pro pipeline, no credit card.</p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+        <a href="/#pricing" class="bg-gray-100 text-gray-900 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-gray-200 transition-colors">Compare Free and Pro</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
