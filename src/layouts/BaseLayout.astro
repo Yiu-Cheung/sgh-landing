@@ -88,7 +88,7 @@ const softwareApplicationLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://smartgalleryhub.com/og-image.png" />
-    <meta property="og:url" content="https://smartgalleryhub.com" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationLd)} />
@@ -110,12 +110,16 @@ const softwareApplicationLd = {
           Smart Gallery Hub
         </a>
         <div class="flex items-center gap-6 text-sm font-medium text-gray-600">
+          <!-- Text links hide below md: at phone width they pushed the page wider than the screen. -->
+          <div class="hidden md:flex items-center gap-6">
           <a href="/#features" class="hover:text-gray-900 transition-colors">Features</a>
           <a href="/#pricing" class="hover:text-gray-900 transition-colors">Pricing</a>
           <a href="/tutorials/" class="hover:text-gray-900 transition-colors">Tutorials</a>
+          <a href="/blog/" class="hover:text-gray-900 transition-colors">Blog</a>
           <a href="/download" class="hover:text-gray-900 transition-colors">Download</a>
           <a href="mailto:support@smartgalleryhub.com" class="hover:text-gray-900 transition-colors">Support</a>
           <a href="/#faq" class="hover:text-gray-900 transition-colors">FAQ</a>
+          </div>
           <a
             href="https://buy.polar.sh/polar_cl_F7zNynx5wcSfUm96w3eklh2cXR10EYJPdIGMB0rJnYg"
             class="bg-brand-600 text-white px-4 py-2 rounded-lg hover:bg-brand-700 transition-colors"
@@ -134,6 +138,9 @@ const softwareApplicationLd = {
       <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
         <p>&copy; {new Date().getFullYear()} Smart Gallery Hub. All rights reserved.</p>
         <div class="flex flex-wrap gap-x-6 gap-y-2 justify-center sm:justify-end">
+          <a href="/ai-keyword-generator-for-stock-photos/" class="hover:text-gray-700 transition-colors">AI keyword generator</a>
+          <a href="/microstock-metadata-tool/" class="hover:text-gray-700 transition-colors">Metadata tool</a>
+          <a href="/microstock-app-for-mac-and-windows/" class="hover:text-gray-700 transition-colors">Mac &amp; Windows app</a>
           <a href="/tutorials/" class="hover:text-gray-700 transition-colors">Tutorials</a>
           <a href="/blog/" class="hover:text-gray-700 transition-colors">Blog</a>
           <a href="/legal/" class="hover:text-gray-700 transition-colors">Terms &amp; Privacy</a>
