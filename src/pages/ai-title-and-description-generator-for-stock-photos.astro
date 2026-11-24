@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import autoEditorialCaptionImage from '../assets/features/auto-editorial-caption.png';
+
+// Intent page: "AI title generator" / "AI description generator" / "stock photo title and description".
+// Every SGH claim below must already exist in src/pages/index.astro or src/content/**.
+const title = 'AI Title & Description Generator for Stock Photos | Smart Gallery Hub';
+const description =
+  'Write stock photo titles and descriptions with AI that runs on your own computer. Commercial and editorial caption styles, bulk for a whole folder, no per-image fee. Windows and Mac.';
+
+const faq = [
+  {
+    q: 'Is the AI title and description generator free?',
+    a: 'Yes. The Free tier is permanent and includes unlimited AI metadata generation: a title, a description and keywords for every photo and video. The AI runs locally through Ollama, so there is no per-image fee.',
+  },
+  {
+    q: 'Does it write editorial captions in the right format?',
+    a: 'Yes. Put editorial work in an Editorial folder and the AI switches to the editorial caption style: DATE - CITY, COUNTRY: factual description. On Pro, GPS in the photo is turned into a real city and country and filled in automatically.',
+  },
+  {
+    q: 'Can I generate titles and descriptions for a whole folder at once?',
+    a: 'Yes. Add a folder, run AI, and every file in it gets its own title, description and keywords. You review the drafts afterwards instead of writing each one by hand.',
+  },
+  {
+    q: 'Can I edit what the AI writes?',
+    a: 'Yes. Every title, description and keyword is editable before you write it to the file or submit. AI is a first draft; a quick review pass catches anything generic.',
+  },
+  {
+    q: 'Where are the titles and descriptions saved?',
+    a: 'They are written into each file’s IPTC/XMP metadata, so they travel with the image to any stock agency, not just the ones Smart Gallery Hub submits to.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const link = 'text-brand-600 hover:text-brand-700 underline';
+---
+
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-4 pt-20 pb-12 text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 leading-tight">
+      <span class="text-brand-600">AI title and description generator</span> for stock photos
+    </h1>
+    <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+      Smart Gallery Hub looks at each photo or video and writes a stock-ready title and description, plus the keywords, for every file in the folder. The AI runs on your own computer, so you can caption every shoot without paying per image.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+      <a href="/#pricing" class="text-brand-600 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-50 transition-colors">See pricing</a>
+    </div>
+    <p class="mt-4 text-xs text-gray-500">Free tier forever &middot; no credit card &middot; Windows &amp; Mac</p>
+  </section>
+
+  <!-- Why -->
+  <section class="max-w-4xl mx-auto px-4 pb-12">
+    <h2 class="text-2xl font-bold text-gray-900">Why titles and descriptions are worth automating</h2>
+    <div class="mt-4 space-y-4 text-gray-700 leading-relaxed">
+      <p>
+        On microstock, the title and description are what buyers and the agency search engine read first. Writing them by hand for every frame of a shoot is slow, and after the fiftieth image they all start to sound the same.
+      </p>
+      <p>
+        An AI title generator gives you a specific first draft for each file: what is in the frame, where, and the mood. You spend your time fixing the few that need it instead of typing hundreds from scratch. Because Smart Gallery Hub runs the vision model locally through <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a>, there are no credits to ration. Run it on every shoot and every old archive.
+      </p>
+      <p>
+        Editorial work is where captions go wrong most often. Agencies expect <code>DATE - CITY, COUNTRY: factual description</code>, and a caption like &ldquo;Beautiful sunset over the city&rdquo; gets rejected. Our guide <a href="/blog/why-stock-photos-get-rejected/" class={link}>why stock photos get rejected</a> covers that and the other common caption mistakes.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 text-center">How the AI writes titles and descriptions</h2>
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 1</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Add a folder and pick its content type</h3>
+          <p class="mt-2 text-sm text-gray-600">Commercial, Editorial, AI Generated or Illustration. The content type decides the caption style.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 2</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Set AI hints (optional)</h3>
+          <p class="mt-2 text-sm text-gray-600">A location, category, prefix or must-have keywords, set once for the folder, steer every title and description in the batch.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 3</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Run AI on the whole folder</h3>
+          <p class="mt-2 text-sm text-gray-600">Each photo and video gets its own title, description and keywords in one bulk run.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 4</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Review, then write to file</h3>
+          <p class="mt-2 text-sm text-gray-600">Edit anything generic and write the metadata into each file&rsquo;s IPTC/XMP fields.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-gray-900">What you get</h2>
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Commercial and editorial styles</h3>
+        <p class="mt-2 text-sm text-gray-600">The AI switches caption style by content type, so editorial files get a factual, dated caption and commercial files get a marketable title.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">GPS-aware editorial captions (Pro)</h3>
+        <p class="mt-2 text-sm text-gray-600">GPS in the photo becomes a real city and country, and the date comes from EXIF, for the editorial caption.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Unlimited local AI</h3>
+        <p class="mt-2 text-sm text-gray-600">No credits and no per-image fee. Your images stay on your computer.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Photo and video</h3>
+        <p class="mt-2 text-sm text-gray-600">Clips get titles and descriptions too: SGH grabs representative frames and the AI describes the clip.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-xl overflow-hidden shadow-lg border border-gray-200 bg-white">
+      <Image
+        src={autoEditorialCaptionImage}
+        alt="AI-generated editorial description for a stock photo in Smart Gallery Hub, with date, city and country filled in from GPS"
+        class="w-full"
+        widths={[600, 1200]}
+        sizes="(max-width: 896px) 100vw, 896px"
+        loading="lazy"
+        format="webp"
+        quality={82}
+      />
+      <p class="p-4 text-sm text-gray-600">An editorial caption written by the AI, with date and location filled in from the photo&rsquo;s GPS and EXIF.</p>
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="max-w-4xl mx-auto px-4 pb-16">
+    <h2 class="text-2xl font-bold text-gray-900">Keywords and the rest of the pipeline</h2>
+    <p class="mt-4 text-gray-700 leading-relaxed">
+      Titles and descriptions come with keywords in the same run. For keywording in detail, see the <a href="/ai-keyword-generator-for-stock-photos/" class={link}>AI keyword generator for stock photos</a>. For bulk editing and embedding metadata, see the <a href="/microstock-metadata-tool/" class={link}>microstock metadata tool</a>. Pro adds automatic submission, approval tracking and an earnings dashboard &mdash; see <a href="/#pricing" class={link}>pricing</a>.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center text-gray-900">AI title and description questions</h2>
+      <div class="mt-8 space-y-4">
+        {faq.map((item) => (
+          <details class="group rounded-lg border border-gray-200 bg-white p-5">
+            <summary class="font-semibold text-gray-900 cursor-pointer flex items-center justify-between gap-4">
+              {item.q}
+              <span class="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#x25BC;</span>
+            </summary>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-gray-900">Caption your next shoot in one run</h2>
+      <p class="mt-4 text-gray-600">Free forever for AI metadata. 30 days free for the full Pro pipeline, no credit card.</p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+        <a href="/#pricing" class="bg-gray-100 text-gray-900 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-gray-200 transition-colors">Compare Free and Pro</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
