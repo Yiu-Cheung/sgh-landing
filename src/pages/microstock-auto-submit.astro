@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import agentsStatusImage from '../assets/features/agents-status.png';
+
+// Intent page: "microstock auto submit" / "submit to multiple stock agencies" / "microstock uploader".
+// Every SGH claim below must already exist in src/pages/index.astro or src/content/**.
+const title = 'Microstock Auto Submit App for Mac & Windows | Smart Gallery Hub';
+const description =
+  'Auto-submit stock photos and videos to Adobe Stock, Shutterstock and Getty Images / iStock from one desktop app. Submission queue with retries, approval tracking and one earnings dashboard.';
+
+const faq = [
+  {
+    q: 'Which agencies does auto-submit cover?',
+    a: 'Adobe Stock, Shutterstock and Getty Images / iStock. SGH uploads through each agency’s native channel and drives the contributor portal to file the submission for you. For other agencies, the AI metadata is embedded in each file’s IPTC/XMP fields, and Pro can export CSV in agency-specific formats.',
+  },
+  {
+    q: 'Is auto-submit free?',
+    a: 'Auto-submission is a Pro feature. AI metadata (titles, descriptions and keywords) is free forever, and the full Pro pipeline is free for 30 days with no credit card.',
+  },
+  {
+    q: 'Where are my agency logins stored?',
+    a: 'In a local browser profile on your own disk. SGH talks to each agency directly from your computer, not through any server of ours.',
+  },
+  {
+    q: 'What happens if a submission fails or the app closes mid-run?',
+    a: 'The queue sends to one agency at a time and retries failures. If SGH closes mid-run, choose Discard and send again: files already submitted are skipped. Every submitted file is EXIF-stamped to help prevent the same image going out twice.',
+  },
+  {
+    q: 'Can it submit stock video too?',
+    a: 'Yes. SGH grabs representative frames, the AI describes the clip, and the clip is submitted to agencies that accept video, with the same workflow as photos.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const link = 'text-brand-600 hover:text-brand-700 underline';
+---
+
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-4 pt-20 pb-12 text-center">
+    <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 leading-tight">
+      <span class="text-brand-600">Microstock auto submit</span> from one desktop app
+    </h1>
+    <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+      Stop dragging the same files into three contributor portals. Smart Gallery Hub writes the metadata with AI, then uploads and submits each file for you, retries anything that fails, and tracks every approval in one place.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+      <a href="/#pricing" class="text-brand-600 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-50 transition-colors">See pricing</a>
+    </div>
+    <p class="mt-4 text-xs text-gray-500">Pro feature &middot; 30 days free &middot; no credit card &middot; Windows &amp; Mac</p>
+  </section>
+
+  <!-- Why -->
+  <section class="max-w-4xl mx-auto px-4 pb-12">
+    <h2 class="text-2xl font-bold text-gray-900">Why automate microstock submission</h2>
+    <div class="mt-4 space-y-4 text-gray-700 leading-relaxed">
+      <p>
+        Uploading is the dull half of microstock. Every agency has its own portal, its own upload step and its own submit button, so one shoot turns into the same clicks repeated in three browser tabs. Then you go back later to see what was accepted.
+      </p>
+      <p>
+        Smart Gallery Hub does those clicks for you. It uploads to Adobe Stock, Shutterstock and Getty Images / iStock through each agency&rsquo;s native channel and files the submission in the contributor portal. Content-type folders (Commercial, Editorial, AI Generated, Illustration) make sure each file goes out with the right fields and category, so wrong-type submissions get caught before they reach the agency.
+      </p>
+      <p>
+        Your logins stay in a local browser profile on your disk, and SGH talks to each agency directly from your computer. Nothing passes through a server of ours.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-gray-900 text-center">How auto-submit works</h2>
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 1</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Sign in to your agencies once</h3>
+          <p class="mt-2 text-sm text-gray-600">Credentials are saved in a local browser profile. The <a href="/tutorials/credential-setup/" class={link}>credential setup tutorial</a> walks through it.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 2</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Add a folder and run AI</h3>
+          <p class="mt-2 text-sm text-gray-600">The AI writes the title, description and keywords for every file, so each submission goes out complete.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 3</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Submit</h3>
+          <p class="mt-2 text-sm text-gray-600">The queue uploads and submits one agency at a time, retries failures, and skips files that already went out.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+          <div class="text-brand-600 font-bold">Step 4</div>
+          <h3 class="mt-1 font-semibold text-gray-900">Track approvals and earnings</h3>
+          <p class="mt-2 text-sm text-gray-600">SGH checks each agency and shows what was accepted or rejected, and brings earnings into one dashboard.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-gray-600 text-center">
+        Want the details? See <a href="/tutorials/SGH-submission-flow.html" class={link}>how SGH submits your files</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-gray-900">What you get</h2>
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Submission queue with safe restart</h3>
+        <p class="mt-2 text-sm text-gray-600">Retries failures automatically. If the app closes mid-run, files already submitted are skipped when you send again.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">No duplicate submissions</h3>
+        <p class="mt-2 text-sm text-gray-600">Every submitted file is EXIF-stamped to help prevent the same image going out twice.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Watch folders</h3>
+        <p class="mt-2 text-sm text-gray-600">Drop new images into a watched folder. SGH picks them up, writes the metadata and queues them for submission on its own.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+        <h3 class="font-semibold text-gray-900">Submit from your phone</h3>
+        <p class="mt-2 text-sm text-gray-600">One tap in the mobile web UI starts a submission. Your desktop does the work in the background.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-xl overflow-hidden shadow-lg border border-gray-200 bg-white">
+      <Image
+        src={agentsStatusImage}
+        alt="Smart Gallery Hub approval tracking for microstock submissions: submitted, approved and rejected counts per agency"
+        class="w-full"
+        widths={[600, 1200]}
+        sizes="(max-width: 896px) 100vw, 896px"
+        loading="lazy"
+        format="webp"
+        quality={82}
+      />
+      <p class="p-4 text-sm text-gray-600">Submitted, approved and rejected counts for each agency at a glance.</p>
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="max-w-4xl mx-auto px-4 pb-16">
+    <h2 class="text-2xl font-bold text-gray-900">The rest of the pipeline</h2>
+    <p class="mt-4 text-gray-700 leading-relaxed">
+      Auto-submit works best with good metadata. See the <a href="/ai-keyword-generator-for-stock-photos/" class={link}>AI keyword generator</a> and the <a href="/ai-title-and-description-generator-for-stock-photos/" class={link}>AI title and description generator</a>. Compare Free and Pro on the <a href="/#pricing" class={link}>pricing</a> section.
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center text-gray-900">Auto-submit questions</h2>
+      <div class="mt-8 space-y-4">
+        {faq.map((item) => (
+          <details class="group rounded-lg border border-gray-200 bg-white p-5">
+            <summary class="font-semibold text-gray-900 cursor-pointer flex items-center justify-between gap-4">
+              {item.q}
+              <span class="text-gray-400 group-open:rotate-180 transition-transform shrink-0">&#x25BC;</span>
+            </summary>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold text-gray-900">Submit your next shoot in one run</h2>
+      <p class="mt-4 text-gray-600">Free forever for AI metadata. 30 days free for the full Pro pipeline, no credit card.</p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
+        <a href="/#pricing" class="bg-gray-100 text-gray-900 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-gray-200 transition-colors">Compare Free and Pro</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
