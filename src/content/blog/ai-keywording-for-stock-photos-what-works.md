@@ -52,7 +52,7 @@ A workflow that actually helps:
 
 A surprising thing about pay-per-image AI keywording: it pushes you toward submitting fewer photos. If every image costs $0.05–0.10 to keyword, a folder of 500 sketches you might or might not submit suddenly costs $25–50 to even *try*. Most contributors quietly self-censor, send fewer images, and miss the long-tail buyers who would have bought the weird ones.
 
-Unlimited local AI (running on your own machine via [Ollama](https://ollama.com/) or similar) removes that disincentive. You can run AI on every test shoot, every reject pile, every old archive — the marginal cost is your electricity bill and nothing else. That's how Smart Gallery Hub handles it: drop a folder, let the local model rip, prune and submit only the ones that earn their keep.
+Unlimited local AI (running on your own machine via [llama.cpp](https://github.com/ggml-org/llama.cpp), [Ollama](https://ollama.com/) or similar) removes that disincentive. You can run AI on every test shoot, every reject pile, every old archive — the marginal cost is your electricity bill and nothing else. That's how Smart Gallery Hub handles it: drop a folder, let the local model rip, prune and submit only the ones that earn their keep.
 
 ## TL;DR
 
@@ -63,4 +63,4 @@ Unlimited local AI (running on your own machine via [Ollama](https://ollama.com/
 
 ---
 
-*[Smart Gallery Hub](/) generates AI metadata for unlimited photos and videos, runs locally on your machine via Ollama, and switches between commercial and editorial caption formats automatically. [Try the free tier](/download).*
+*[Smart Gallery Hub](/) generates AI metadata for unlimited photos and videos, runs locally on your machine via llama.cpp or Ollama, and switches between commercial and editorial caption formats automatically. [Try the free tier](/download).*

@@ -24,7 +24,7 @@ const faq = [
   },
   {
     q: 'Does the AI need an internet connection or a cloud account?',
-    a: 'No. The AI runs locally through Ollama on your own CPU or GPU, and you pick a vision model that fits your hardware. Your images and metadata stay on your computer, and agency logins are stored in a local profile on your disk.',
+    a: 'No. The AI runs locally through llama.cpp or Ollama on your own CPU or GPU, and you pick a vision model that fits your hardware. Your images and metadata stay on your computer, and agency logins are stored in a local profile on your disk.',
   },
   {
     q: 'Can I use it from my phone or tablet?',
@@ -86,13 +86,13 @@ const link = 'text-brand-600 hover:text-brand-700 underline';
     <h2 class="text-2xl font-bold text-gray-900">Why a desktop app for microstock</h2>
     <div class="mt-4 space-y-4 text-gray-700 leading-relaxed">
       <p>
-        Your stock library already lives on your computer. Many web services need you to upload every file just to get keywords back. Smart Gallery Hub works the other way round: the app runs on your Mac or Windows PC, and the AI runs locally through <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a> on your CPU or GPU. Your images are not uploaded for us to see, and there is no per-image AI fee.
+        Your stock library already lives on your computer. Many web services need you to upload every file just to get keywords back. Smart Gallery Hub works the other way round: the app runs on your Mac or Windows PC, and the AI runs locally through <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer" class={link}>llama.cpp</a> or <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a> on your CPU or GPU. Your images are not uploaded for us to see, and there is no per-image AI fee.
       </p>
       <p>
         Agency logins work the same way. Credentials live in a local profile folder on your disk and go straight from your computer to each agency. SGH only contacts our servers to check for updates, to validate a Pro license and, if you turn it on, for remote access.
       </p>
       <p>
-        On Pro, the app also works as a stock photo submission app: it uploads to Adobe Stock, Shutterstock and Getty Images / iStock through each agency&rsquo;s own channel, files the submission in the contributor portal, retries failures and skips files that were already submitted.
+        On Pro, the app also works as a stock photo submission app: it uploads to Adobe Stock, Shutterstock and Getty Images / iStock through each agency&rsquo;s own channel, files the submission in the contributor portal, retries failures and skips files that were already submitted. It also uploads to Pond5, Dreamstime and Depositphotos with your titles and keywords already applied, so six agencies are covered from one app.
       </p>
     </div>
   </section>
@@ -109,8 +109,8 @@ const link = 'text-brand-600 hover:text-brand-700 underline';
         </div>
         <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div class="text-brand-600 font-bold">Step 2</div>
-          <h3 class="mt-1 font-semibold text-gray-900">Install Ollama</h3>
-          <p class="mt-2 text-sm text-gray-600">SGH downloads the vision models it needs on first run.</p>
+          <h3 class="mt-1 font-semibold text-gray-900">Set up local AI</h3>
+          <p class="mt-2 text-sm text-gray-600">Pick llama.cpp in Settings and SGH downloads it and the vision model into its own folder. Ollama or your own cloud AI key work too.</p>
         </div>
         <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div class="text-brand-600 font-bold">Step 3</div>
@@ -120,7 +120,7 @@ const link = 'text-brand-600 hover:text-brand-700 underline';
         <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div class="text-brand-600 font-bold">Step 4</div>
           <h3 class="mt-1 font-semibold text-gray-900">Submit and track (Pro)</h3>
-          <p class="mt-2 text-sm text-gray-600">Send to Adobe Stock, Shutterstock and Getty, then follow approvals and earnings in one dashboard.</p>
+          <p class="mt-2 text-sm text-gray-600">Auto-submit to Adobe Stock, Shutterstock and Getty and follow approvals and earnings in one dashboard. Upload to Pond5, Dreamstime and Depositphotos with metadata applied.</p>
         </div>
       </div>
       <p class="mt-6 text-sm text-gray-600 text-center">

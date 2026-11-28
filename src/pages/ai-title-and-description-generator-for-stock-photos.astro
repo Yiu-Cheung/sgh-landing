@@ -12,7 +12,7 @@ const description =
 const faq = [
   {
     q: 'Is the AI title and description generator free?',
-    a: 'Yes. The Free tier is permanent and includes unlimited AI metadata generation: a title, a description and keywords for every photo and video. The AI runs locally through Ollama, so there is no per-image fee.',
+    a: 'Yes. The Free tier is permanent and includes unlimited AI metadata generation: a title, a description and keywords for every photo and video. The AI runs locally through llama.cpp or Ollama, so there is no per-image fee.',
   },
   {
     q: 'Does it write editorial captions in the right format?',
@@ -71,7 +71,7 @@ const link = 'text-brand-600 hover:text-brand-700 underline';
         On microstock, the title and description are what buyers and the agency search engine read first. Writing them by hand for every frame of a shoot is slow, and after the fiftieth image they all start to sound the same.
       </p>
       <p>
-        An AI title generator gives you a specific first draft for each file: what is in the frame, where, and the mood. You spend your time fixing the few that need it instead of typing hundreds from scratch. Because Smart Gallery Hub runs the vision model locally through <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a>, there are no credits to ration. Run it on every shoot and every old archive.
+        An AI title generator gives you a specific first draft for each file: what is in the frame, where, and the mood. You spend your time fixing the few that need it instead of typing hundreds from scratch. Because Smart Gallery Hub runs the vision model locally through <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer" class={link}>llama.cpp</a> or <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a>, there are no credits to ration. Run it on every shoot and every old archive.
       </p>
       <p>
         Editorial work is where captions go wrong most often. Agencies expect <code>DATE - CITY, COUNTRY: factual description</code>, and a caption like &ldquo;Beautiful sunset over the city&rdquo; gets rejected. Our guide <a href="/blog/why-stock-photos-get-rejected/" class={link}>why stock photos get rejected</a> covers that and the other common caption mistakes.

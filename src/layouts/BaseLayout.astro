@@ -19,7 +19,7 @@ interface Props {
 
 const {
   title = 'Microstock AI Tools: Keywords, Titles & Auto-Submit | Smart Gallery Hub',
-  description = 'Generate AI keywords, titles, and descriptions for thousands of stock photos and videos. Auto-submit to Adobe Stock, Shutterstock, and Getty Images / iStock — all from your desktop. AI runs locally on your machine. Free forever tier. Windows + Mac.',
+  description = 'Generate AI keywords, titles, and descriptions for thousands of stock photos and videos. Upload to six stock agencies, with auto-submit to Adobe Stock, Shutterstock, and Getty Images / iStock — all from your desktop. Local AI runs on your machine. Free forever tier. Windows + Mac.',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -35,7 +35,7 @@ const softwareApplicationLd = {
   '@type': 'SoftwareApplication',
   name: 'Smart Gallery Hub',
   description:
-    'Desktop application that generates AI metadata and auto-submits stock photos and videos to Adobe Stock, Shutterstock, and Getty Images / iStock.',
+    'Desktop application that generates AI metadata for stock photos and videos and uploads them to six stock agencies: auto-submit and approval tracking for Adobe Stock, Shutterstock, and Getty Images / iStock, and metadata applied for Pond5, Dreamstime, and Depositphotos.',
   applicationCategory: 'PhotographyApplication',
   applicationSubCategory: 'Stock photography workflow / microstock contributor tool',
   operatingSystem: 'Windows, macOS',
