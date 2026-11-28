@@ -21,11 +21,11 @@ const POLAR_LIFETIME = 'https://buy.polar.sh/polar_cl_sP7CCTfGJkuLVDJWgGxhDSf0Mt
 const faq = [
   {
     q: 'Which stock photo agencies does Smart Gallery Hub submit to?',
-    a: 'Auto-submission covers Adobe Stock, Shutterstock, and Getty Images / iStock — SGH uploads via each agency’s native channel and drives the contributor portal to file the submission for you. For every other agency (Alamy, Dreamstime, Pond5, 123RF, EyeEm, etc.), the AI-generated metadata is written directly into each file’s IPTC and XMP fields. That means you can upload the same JPEG to any other agency manually (or with a third-party uploader) and the title, description, and keywords come along with the file — no re-keywording needed.',
+    a: 'Six agencies, in three ways. Auto-submit and approval tracking for Adobe Stock, Shutterstock, and Getty Images / iStock — SGH uploads via each agency’s native channel and drives the contributor portal to file the submission for you. Upload with titles and keywords applied for Pond5, Dreamstime, and Depositphotos — you press the final submit in their portal. CSV export for Storyblocks, 123RF, Vecteezy, and YayImages. For anywhere else (Alamy, EyeEm, etc.), the AI-generated metadata is written directly into each file’s IPTC and XMP fields, so the title, description, and keywords travel with the file — no re-keywording needed.',
   },
   {
     q: 'Do I need a paid AI subscription to use Smart Gallery Hub?',
-    a: 'No. SGH ships with a local Ollama integration — download a vision model once and run it on your own CPU or GPU, completely free. The AI runs entirely on your machine, so there is no per-image fee and no cloud subscription.',
+    a: 'No. Local AI runs through llama.cpp (recommended — the app downloads it for you) or Ollama on your own CPU or GPU, completely free. With local AI everything runs on your machine, so there is no per-image fee and no cloud subscription. Prefer a cloud model? Connect your own AI key.',
   },
   {
     q: 'Does the Free tier really work forever?',
@@ -164,8 +164,8 @@ const faqLd = {
         </div>
         <div class="relative rounded-xl border border-gray-200 p-6 bg-white">
           <div class="absolute -top-3 left-6 bg-brand-600 text-white text-xs font-bold w-7 h-7 rounded-full flex items-center justify-center">3</div>
-          <h3 class="mt-2 font-semibold text-gray-900">Submit to all three agencies</h3>
-          <p class="mt-2 text-sm text-gray-600">SGH uploads to Adobe Stock, Shutterstock, and Getty. It retries failures and EXIF-stamps every submitted file to help prevent the same image going out twice.</p>
+          <h3 class="mt-2 font-semibold text-gray-900">Upload to six agencies</h3>
+          <p class="mt-2 text-sm text-gray-600">Auto-submit to Adobe Stock, Shutterstock, and Getty Images / iStock, with retries and approval tracking. Upload to Pond5, Dreamstime, and Depositphotos with your titles and keywords already applied.</p>
         </div>
         <div class="relative rounded-xl border border-gray-200 p-6 bg-white">
           <div class="absolute -top-3 left-6 bg-brand-600 text-white text-xs font-bold w-7 h-7 rounded-full flex items-center justify-center">4</div>
@@ -181,7 +181,7 @@ const faqLd = {
     <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-3xl font-bold text-center text-gray-900">Everything the manual stock photo workflow makes you do.</h2>
       <p class="mt-4 text-center text-gray-600 max-w-xl mx-auto">
-        One desktop app for microstock contributors. Three agencies. The full pipeline &mdash; AI metadata and bulk keywording, submission, tracking, earnings.
+        One desktop app for microstock contributors. Six agencies. The full pipeline &mdash; AI metadata and bulk keywording, submission, tracking, earnings.
       </p>
 
       <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -248,13 +248,13 @@ const faqLd = {
         <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div class="w-10 h-10 bg-brand-50 rounded-lg flex items-center justify-center text-brand-600 text-xl mb-4">&#x1F4E6;</div>
           <h3 class="font-semibold text-gray-900">Metadata travels with the file</h3>
-          <p class="mt-2 text-sm text-gray-600">AI title, description, and keywords are written straight into each photo&rsquo;s IPTC/XMP fields. Upload the same JPEG to any other agency &mdash; Alamy, Dreamstime, Pond5, 123RF &mdash; and they read the metadata too. Already-submitted files are EXIF-stamped to help prevent duplicates.</p>
+          <p class="mt-2 text-sm text-gray-600">AI title, description, and keywords are written straight into each photo&rsquo;s IPTC/XMP fields. Upload the same JPEG to any other agency &mdash; Alamy, 123RF, Vecteezy &mdash; and they read the metadata too. Already-submitted files are EXIF-stamped to help prevent duplicates.</p>
         </div>
 
         <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div class="w-10 h-10 bg-brand-50 rounded-lg flex items-center justify-center text-brand-600 text-xl mb-4">&#x1F512;</div>
           <h3 class="font-semibold text-gray-900">Local-first</h3>
-          <p class="mt-2 text-sm text-gray-600">Your images stay on your machine. The AI runs on your computer. Nothing uploaded for us to see, nothing trained on your work.</p>
+          <p class="mt-2 text-sm text-gray-600">With local AI, your images stay on your machine and the AI runs on your computer. Nothing uploaded for us to see, nothing trained on your work.</p>
         </div>
       </div>
 
@@ -640,7 +640,7 @@ const faqLd = {
       <div class="mt-6 text-xs text-gray-500 max-w-4xl mx-auto">
         <p class="font-semibold text-gray-700 mb-2">Notes</p>
         <ol class="space-y-1 list-decimal pl-5">
-          <li>Local Ollama (free, runs on your own hardware).</li>
+          <li>Local llama.cpp or Ollama (free, runs on your own hardware).</li>
           <li>Cloud vision model billed per credit.</li>
           <li>AI keywording behind a paid tier.</li>
           <li>AI keywording runs partly on the vendor&rsquo;s cloud.</li>
@@ -667,11 +667,11 @@ const faqLd = {
       <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 text-2xl">&#x1F512;</div>
       <h2 class="mt-6 text-3xl font-bold text-gray-900">Your stock photo library stays on your machine.</h2>
       <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-        SGH runs as a desktop app. AI runs locally through <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700 underline">Ollama</a> on your CPU or GPU. You pick the model that fits your hardware, with zero cloud cost and no images leaving your computer. We don&rsquo;t see your images, your metadata, or your agency credentials.
+        SGH runs as a desktop app. Local AI runs through <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700 underline">llama.cpp</a> or <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:text-brand-700 underline">Ollama</a> on your CPU or GPU. You pick the model that fits your hardware, with zero cloud cost and no images leaving your computer. We don&rsquo;t see your images, your metadata, or your agency credentials.
       </p>
       <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
         <div class="rounded-lg bg-white border border-gray-200 p-5">
-          <h3 class="font-semibold text-gray-900">Local Ollama</h3>
+          <h3 class="font-semibold text-gray-900">Local llama.cpp or Ollama</h3>
           <p class="mt-2 text-sm text-gray-600">Free, private, runs offline. Use any vision model that fits your hardware.</p>
         </div>
         <div class="rounded-lg bg-white border border-gray-200 p-5">
@@ -694,6 +694,7 @@ const faqLd = {
         <p class="font-semibold text-gray-900">What Pro adds on top of Free</p>
         <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
           <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Auto-submit to Adobe Stock, Shutterstock, Getty</li>
+          <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Upload to Pond5, Dreamstime, Depositphotos with metadata applied</li>
           <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Submission queue with auto-retry &amp; safe restart</li>
           <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Approval / rejection tracking</li>
           <li class="flex items-start gap-2"><span class="text-brand-600 mt-0.5">&#x2713;</span> Unified earnings dashboard</li>

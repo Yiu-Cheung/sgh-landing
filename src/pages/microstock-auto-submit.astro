@@ -7,12 +7,12 @@ import agentsStatusImage from '../assets/features/agents-status.png';
 // Every SGH claim below must already exist in src/pages/index.astro or src/content/**.
 const title = 'Microstock Auto Submit App for Mac & Windows | Smart Gallery Hub';
 const description =
-  'Auto-submit stock photos and videos to Adobe Stock, Shutterstock and Getty Images / iStock from one desktop app. Submission queue with retries, approval tracking and one earnings dashboard.';
+  'Auto-submit stock photos and videos to Adobe Stock, Shutterstock and Getty Images / iStock, and upload to Pond5, Dreamstime and Depositphotos with metadata applied, from one desktop app. Queue with retries and approval tracking.';
 
 const faq = [
   {
     q: 'Which agencies does auto-submit cover?',
-    a: 'Adobe Stock, Shutterstock and Getty Images / iStock. SGH uploads through each agency’s native channel and drives the contributor portal to file the submission for you. For other agencies, the AI metadata is embedded in each file’s IPTC/XMP fields, and Pro can export CSV in agency-specific formats.',
+    a: 'Auto-submit with approval tracking covers Adobe Stock, Shutterstock and Getty Images / iStock: SGH uploads through each agency’s native channel and drives the contributor portal to file the submission for you. For Pond5, Dreamstime and Depositphotos, SGH uploads the files with your titles and keywords already applied, and you press the final submit in their portal. Pro also exports CSV for Storyblocks, 123RF, Vecteezy and YayImages, and the AI metadata is embedded in each file’s IPTC/XMP fields for anywhere else.',
   },
   {
     q: 'Is auto-submit free?',
@@ -54,7 +54,7 @@ const link = 'text-brand-600 hover:text-brand-700 underline';
       <span class="text-brand-600">Microstock auto submit</span> from one desktop app
     </h1>
     <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
-      Stop dragging the same files into three contributor portals. Smart Gallery Hub writes the metadata with AI, then uploads and submits each file for you, retries anything that fails, and tracks every approval in one place.
+      Stop dragging the same files into six contributor portals. Smart Gallery Hub writes the metadata with AI, then uploads and submits each file for you, retries anything that fails, and tracks every approval in one place.
     </p>
     <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
       <a href="/download" class="bg-brand-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">Download Free</a>
@@ -68,10 +68,10 @@ const link = 'text-brand-600 hover:text-brand-700 underline';
     <h2 class="text-2xl font-bold text-gray-900">Why automate microstock submission</h2>
     <div class="mt-4 space-y-4 text-gray-700 leading-relaxed">
       <p>
-        Uploading is the dull half of microstock. Every agency has its own portal, its own upload step and its own submit button, so one shoot turns into the same clicks repeated in three browser tabs. Then you go back later to see what was accepted.
+        Uploading is the dull half of microstock. Every agency has its own portal, its own upload step and its own submit button, so one shoot turns into the same clicks repeated in tab after tab. Then you go back later to see what was accepted.
       </p>
       <p>
-        Smart Gallery Hub does those clicks for you. It uploads to Adobe Stock, Shutterstock and Getty Images / iStock through each agency&rsquo;s native channel and files the submission in the contributor portal. Content-type folders (Commercial, Editorial, AI Generated, Illustration) make sure each file goes out with the right fields and category, so wrong-type submissions get caught before they reach the agency.
+        Smart Gallery Hub does those clicks for you. It uploads to Adobe Stock, Shutterstock and Getty Images / iStock through each agency&rsquo;s native channel and files the submission in the contributor portal. It also uploads to Pond5, Dreamstime and Depositphotos with your titles and keywords already applied, so all that is left there is the final submit. Content-type folders (Commercial, Editorial, AI Generated, Illustration) make sure each file goes out with the right fields and category, so wrong-type submissions get caught before they reach the agency.
       </p>
       <p>
         Your logins stay in a local browser profile on your disk, and SGH talks to each agency directly from your computer. Nothing passes through a server of ours.

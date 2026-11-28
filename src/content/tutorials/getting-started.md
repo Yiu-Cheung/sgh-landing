@@ -4,8 +4,8 @@ description: "Install SGH, run AI metadata on your first folder, and submit."
 order: 2
 duration: "~15 min"
 level: beginner
-updatedDate: 2026-05-15
-tags: [getting-started, installation, ollama, workspace]
+updatedDate: 2026-11-28
+tags: [getting-started, installation, local-ai, llama-cpp, workspace]
 ---
 
 ## 1. Install Smart Gallery Hub
@@ -40,11 +40,11 @@ Click **Done** (do **not** Move to Bin).
 
 SGH launches. You only need to do this once.
 
-## 2. Install Ollama
+## 2. Set up local AI
 
-Install [Ollama](https://ollama.com/download) for your platform.
+Open **Settings → AI Model Configs** and pick **Local — Llama.cpp Default preset (Recommended)**. Click **Download runtime** and **Download model**: SGH downloads [llama.cpp](https://github.com/ggml-org/llama.cpp) and the vision model into its own folder. Nothing is installed system-wide.
 
-SGH auto-downloads the vision + extract models on first run. Confirm in **Settings → AI Model Configs**:
+Prefer [Ollama](https://ollama.com/download)? Install it for your platform and pick the Ollama preset instead. Prefer a cloud model? Pick **Cloud API** and paste your own API key.
 
 ![AI Model Configs panel](/tutorials/getting-started/02-ai-config.png)
 

@@ -12,7 +12,7 @@ const description =
 const faq = [
   {
     q: 'Is the AI keyword generator free to use?',
-    a: 'Yes. The Free tier is permanent and includes unlimited AI metadata generation for photos and videos. The AI runs locally through Ollama on your own computer, so there is no per-image fee and no cloud AI subscription.',
+    a: 'Yes. The Free tier is permanent and includes unlimited AI metadata generation for photos and videos. The AI runs locally through llama.cpp or Ollama on your own computer, so there is no per-image fee and no cloud AI subscription.',
   },
   {
     q: 'How many keywords does it write per image?',
@@ -20,7 +20,7 @@ const faq = [
   },
   {
     q: 'Are my photos uploaded to a cloud AI service?',
-    a: 'No. Smart Gallery Hub is a desktop app and the vision model runs on your own CPU or GPU through Ollama. Your images stay on your machine and are not used to train anything.',
+    a: 'No. Smart Gallery Hub is a desktop app and the vision model runs on your own CPU or GPU through llama.cpp or Ollama. Your images stay on your machine and are not used to train anything.',
   },
   {
     q: 'Can I steer the AI towards better keywords?',
@@ -71,7 +71,7 @@ const link = 'text-brand-600 hover:text-brand-700 underline';
         Hand-keywording a shoot is the part of microstock that eats your evenings: 30 to 50 keywords per image, multiplied by every file you want to submit. AI keywording takes care of the visible half of that work: objects, setting, composition and mood.
       </p>
       <p>
-        Most AI keywording services charge per image or per credit. That quietly pushes you to submit fewer photos, because every test shoot and old archive costs money just to try. Smart Gallery Hub ships with a local <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a> integration instead. You pick a vision model that fits your hardware, it runs on your CPU or GPU, and AI metadata generation is unlimited with no per-image fee.
+        Most AI keywording services charge per image or per credit. That quietly pushes you to submit fewer photos, because every test shoot and old archive costs money just to try. Smart Gallery Hub runs local AI instead, through <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer" class={link}>llama.cpp</a> (recommended, downloaded by the app) or <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer" class={link}>Ollama</a>. You pick a vision model that fits your hardware, it runs on your CPU or GPU, and AI metadata generation is unlimited with no per-image fee.
       </p>
       <p>
         AI is a strong first draft, not the final word. It can&rsquo;t see concepts, demographics or industries that aren&rsquo;t in the pixels, so plan to prune weak keywords and add your own five to ten concept terms. Our guide <a href="/blog/ai-keywording-for-stock-photos-what-works/" class={link}>AI keywording for stock photos: what actually works</a> covers that review pass in detail.
@@ -106,7 +106,7 @@ const link = 'text-brand-600 hover:text-brand-700 underline';
         </div>
       </div>
       <p class="mt-6 text-sm text-gray-600 text-center">
-        First time? The <a href="/tutorials/getting-started/" class={link}>getting started tutorial</a> walks through installing the app and Ollama and running your first folder.
+        First time? The <a href="/tutorials/getting-started/" class={link}>getting started tutorial</a> walks through installing the app, setting up local AI and running your first folder.
       </p>
     </div>
   </section>

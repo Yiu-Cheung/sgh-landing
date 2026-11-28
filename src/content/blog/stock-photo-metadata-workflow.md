@@ -129,4 +129,4 @@ The savings is real (~3 hours per shoot). What you do with the time saved is up 
 
 ---
 
-*[Smart Gallery Hub](/) covers the whole pipeline — content-type folders, local AI metadata, IPTC/XMP write-back, SFTP / FTPS / S3 submission to Adobe, Shutterstock, and Getty, plus a unified earnings dashboard. [Try the free tier](/download); upgrade to Pro for the automated submission half.*
+*[Smart Gallery Hub](/) covers the whole pipeline — content-type folders, local AI metadata, IPTC/XMP write-back, SFTP / FTPS / S3 submission to Adobe, Shutterstock, and Getty, uploads to Pond5, Dreamstime, and Depositphotos with metadata applied, plus a unified earnings dashboard. [Try the free tier](/download); upgrade to Pro for the automated submission half.*
